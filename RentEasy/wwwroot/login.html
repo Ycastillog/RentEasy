@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>Login - RentEasy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .container {
+            width: 320px;
+            margin: 80px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 6px;
+            margin-top: 4px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 8px;
+            border: none;
+            background: #2c7be5;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background: #1a5fc9;
+            }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>RentEasy - Login</h2>
+
+        <label for="usuario">Usuario</label>
+        <input type="text" id="usuario" />
+
+        <label for="clave">Contraseña</label>
+        <input type="password" id="clave" />
+
+        <button onclick="login()">Entrar</button>
+
+        <div id="mensajeError" class="error"></div>
+    </div>
+
+    <script>
+        function login() {
+            var user = document.getElementById("usuario").value.trim();
+            var pass = document.getElementById("clave").value.trim();
+            var msg = document.getElementById("mensajeError");
+
+            if (user === "" || pass === "") {
+                msg.textContent = "Debe completar usuario y contraseña.";
+                return;
+            }
+
+            if (user === "admin" && pass === "1234") {
+                // Login correcto → vamos al Swagger
+                window.location.href = "/swagger/index.html";
+            } else {
+                msg.textContent = "Usuario o contraseña incorrectos.";
+            }
+        }
+    </script>
+</body>
+</html>
